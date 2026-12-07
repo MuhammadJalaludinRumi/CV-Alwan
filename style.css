@@ -1,0 +1,386 @@
+/* ===== Reset & dasar ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  background: #d9d9d9;
+}
+
+body {
+  font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #111;
+  max-width: 820px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: #d9d9d9; /* abu-abu terlihat sebagai jeda antara header dan isi */
+
+  /* Layout 2 kolom */
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  grid-template-areas:
+    "foto       nama"
+    "foto       sosmed"
+    "tentang    tentang"
+    "pengalaman pendidikan"
+    "keahlian   keahlian"
+    "hobi       hobi";
+  align-content: start;
+}
+
+/* Semua blok berlatar putih */
+.foto,
+.nama,
+.sosmed,
+.tentang,
+.pengalaman,
+.pendidikan,
+.keahlian,
+.hobi {
+  background: #fff;
+}
+
+/* ===== Header ===== */
+.foto {
+  grid-area: foto;
+  padding: 38px 0 24px 38px;
+}
+
+.foto img {
+  display: block;
+  width: 122px;
+  height: 152px;
+  object-fit: cover;
+}
+
+.nama {
+  grid-area: nama;
+  padding: 38px 38px 0 0;
+  margin-left: -230px; /* geser ke samping foto (kolom 1 lebih lebar dari foto) */
+}
+
+.nama h1 {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  line-height: 1.2;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #111;
+}
+
+.sosmed {
+  grid-area: sosmed;
+  padding: 10px 38px 24px 0;
+  margin-left: -230px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.sosmed .phone {
+  font-weight: 600;
+}
+
+.sosmed .email,
+.sosmed .instagram,
+.sosmed .alamat {
+  font-weight: 500;
+}
+
+/* ===== Judul section ===== */
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+/* garis panjang di sebelah kanan judul */
+h2::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: #555;
+}
+
+/* ===== Tentang ===== */
+.tentang {
+  grid-area: tentang;
+  margin-top: 14px; /* jeda abu-abu antara header dan isi */
+  padding: 26px 38px 22px;
+  text-align: justify;
+}
+
+/* ===== Pengalaman ===== */
+.pengalaman {
+  grid-area: pengalaman;
+  padding: 18px 20px 20px 38px;
+}
+
+/* ===== Pengalaman ===== */
+.pengalaman {
+  grid-area: pengalaman;
+  padding: 18px 20px 20px 38px;
+}
+
+/* Tanggal dengan bullet */
+.pengalaman .tanggal {
+  position: relative;
+  padding-left: 14px;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.pengalaman .tanggal::before {
+  content: "\2022";
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* Deskripsi tanpa bullet */
+.pengalaman .deskripsi {
+  padding-left: 14px;
+  margin-bottom: 16px;
+}
+/* ===== Pendidikan ===== */
+.pendidikan {
+  grid-area: pendidikan;
+  padding: 18px 38px 6px 20px;
+}
+
+/* Tanggal dengan bullet */
+.pendidikan .tanggal {
+  position: relative;
+  padding-left: 14px;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.pendidikan .tanggal::before {
+  content: "\2022";
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* Nama sekolah tanpa bullet */
+.pendidikan .deskripsi {
+  padding-left: 14px;
+  margin-bottom: 14px;
+}
+
+/* ===== Keahlian ===== */
+.keahlian {
+  grid-area: keahlian;
+  padding: 18px 38px 20px;
+
+  /* 2 kolom: kiri soft skill, kanan hard skill */
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  column-gap: 20px;
+  grid-auto-flow: dense; /* supaya hard skill mulai sejajar dengan soft skill */
+  align-content: start;
+}
+
+/* Judul "Keahlian" (h2 pertama) memanjang selebar penuh, di kiri atas */
+.keahlian > h2:nth-of-type(1) {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
+/* Sub judul "soft skill" & "hard skill" (h2 ke-2 dan ke-3) */
+.keahlian > h2:nth-of-type(n + 2) {
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: capitalize;
+  margin-bottom: 6px;
+  grid-row: 2;
+}
+
+.keahlian > h2:nth-of-type(n + 2)::after {
+  display: none; /* tanpa garis */
+}
+
+.keahlian > h2:nth-of-type(2) {
+  grid-column: 1; /* soft skill: kiri */
+}
+
+.keahlian > h2:nth-of-type(3) {
+  grid-column: 2; /* hard skill: kanan */
+}
+
+/* Isi: 2 item pertama = soft skill (kolom 1), 2 item berikutnya = hard skill (kolom 2) */
+.keahlian > div {
+  position: relative;
+  padding-left: 14px;
+  margin-bottom: 4px;
+}
+
+.keahlian > div::before {
+  content: "\2022";
+  position: absolute;
+  left: 0;
+}
+
+.keahlian > div:nth-of-type(-n + 2) {
+  grid-column: 1;
+}
+
+.keahlian > div:nth-of-type(n + 3) {
+  grid-column: 2;
+}
+
+/* ===== Hobi ===== */
+.hobi {
+  grid-area: hobi;
+  padding: 18px 38px 36px;
+}
+
+.hobi > div {
+  position: relative;
+  padding-left: 22px;
+}
+
+.hobi > div::before {
+  content: "\2022";
+  position: absolute;
+  left: 6px;
+}
+
+/* ===== Responsif (HP) ===== */
+@media (max-width: 640px) {
+  html {
+    background: #fff;
+  }
+
+  body {
+    font-size: 14px;
+    min-height: auto;
+
+    /* header: foto di kiri, nama + kontak di kanan */
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      "foto       nama"
+      "foto       sosmed"
+      "tentang    tentang"
+      "pengalaman pengalaman"
+      "pendidikan pendidikan"
+      "keahlian   keahlian"
+      "hobi       hobi";
+  }
+
+  .foto {
+    padding: 22px 0 16px 20px;
+  }
+
+  .foto img {
+    width: 96px;
+    height: 120px;
+  }
+
+  .nama,
+  .sosmed {
+    margin-left: 0;
+    padding-left: 16px;
+    padding-right: 20px;
+    min-width: 0;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .sosmed > div {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 5px;
+  }
+
+  .sosmed i {
+    font-size: 14px;
+    min-width: 16px;
+    margin-top: 3px;
+  }
+
+  .nama {
+    padding-top: 22px;
+  }
+
+  .nama h1 {
+    font-size: 17px;
+    letter-spacing: 0.5px;
+    padding-bottom: 6px;
+    overflow-wrap: anywhere;
+  }
+
+  .sosmed {
+    padding-top: 8px;
+    padding-bottom: 16px;
+    font-size: 11.5px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  h2 {
+    letter-spacing: 2px;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .tentang,
+  .pengalaman,
+  .pendidikan,
+  .keahlian,
+  .hobi {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .tentang {
+    padding-top: 20px;
+    padding-bottom: 18px;
+    text-align: left;
+  }
+
+  .pengalaman,
+  .pendidikan {
+    padding-top: 14px;
+    padding-bottom: 8px;
+  }
+
+  .pengalaman > div {
+    margin-bottom: 12px;
+  }
+
+  .pendidikan > div {
+    margin-bottom: 10px;
+  }
+
+  .keahlian {
+    padding-top: 14px;
+    padding-bottom: 14px;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+  }
+
+  .hobi {
+    padding-top: 14px;
+    padding-bottom: 28px;
+  }
+}
+
+/* ===== Cetak ===== */
+@media print {
+  html,
+  body {
+    background: #fff;
+  }
+}
